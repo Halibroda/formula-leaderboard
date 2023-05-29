@@ -8,9 +8,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Reader {
+public class DataReader {
 
-    private Reader() {
+    private DataReader() {
         throw new IllegalStateException("Utility class");
       }
     

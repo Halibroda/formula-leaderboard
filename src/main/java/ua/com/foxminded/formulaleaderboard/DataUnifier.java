@@ -25,7 +25,7 @@ public class DataUnifier {
             LocalTime start = LocalTime.parse(entry.getValue().get(1));
             LocalTime end = LocalTime.parse(endTime.get(abbreviation).get(1));
             Duration duration = Duration.between(start, end);
-            time.put(abbreviation, duration.toString());
+            time.put(abbreviation, String.format("%02d:%02d.%02d", duration.toMinutes() % 60, duration.getSeconds() % 60, duration.toMillis() % 1000));
         }
         return time;
     }
