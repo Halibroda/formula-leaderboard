@@ -2,21 +2,16 @@ package ua.com.foxminded.formulaleaderboard;
 
 import java.time.Duration;
 import java.time.LocalTime;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
-public class DataUnifier {
+public class DataProcessor {
     
-    private DataUnifier() {
+    private DataProcessor() {
         throw new IllegalStateException("Utility class");
       }
-    
-    public static Map<String, List<String>> unifyData() {
-        return Collections.emptyMap();
-    }
     
     public static Map<String, String> calculateTime(Map<String, List<String>> startTime, Map<String, List<String>> endTime) {
         Map<String, String> time = new HashMap<String, String>(); 
