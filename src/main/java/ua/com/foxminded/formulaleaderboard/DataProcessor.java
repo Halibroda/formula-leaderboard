@@ -26,26 +26,22 @@ public class DataProcessor {
         return time;
     }
     
-    public static List<String> sortLapTime(Map<String, Duration> lapTimes) {
-        List<String> sortedAbbreviation = new ArrayList<>();
+    public static List<Racer> sortByLapTime(List<Racer> racers) {
         boolean swapped;
-        for (String abbreviation : lapTimes.keySet()) {
-            sortedAbbreviation.add(abbreviation);
-        }
-        for (int i = 0; i < sortedAbbreviation.size() - 1; i++) {
+        for (int i = 0; i < racers.size() - 1; i++) {
             swapped = false;
-            for (int j = 0; j < sortedAbbreviation.size() - i - 1; j++) {
-                if (compareTime(lapTimes.get(sortedAbbreviation.get(j)), lapTimes.get(sortedAbbreviation.get(j + 1)))) {
-                    String temp = sortedAbbreviation.get(j);
-                    sortedAbbreviation.set(j, sortedAbbreviation.get(j + 1));
-                    sortedAbbreviation.set(j + 1, temp);
+            for (int j = 0; j < racers.size() - i - 1; j++) {
+                if (compareTime(racers.get(j).getLapTime(), racers.get(j + 1).getLapTime())) {
+                    Racer temp = racers.get(j);
+                    racers.set(j, racers.get(j + 1));
+                    racers.set(j + 1, temp);
                     swapped = true;
                 }
             }
             if (!swapped)
                 break;
         }
-        return sortedAbbreviation;
+        return racers;
     }
     
     private static boolean compareTime(Duration firstDuration, Duration secondDuration) {
