@@ -12,8 +12,8 @@ public class DataReader {
 
     private DataReader() {
         throw new IllegalStateException("Utility class");
-      }
-    
+    }
+
     public static Map<String, List<String>> readFile(String filePath) throws IOException {
         int dataStartIndex = 0;
         if ("txt".equals(filePath.substring(filePath.length() - 3))) {
@@ -33,8 +33,8 @@ public class DataReader {
             data.put(abbreviation, lineData);
         }
         reader.close();
-        
+
         return data;
     }
-    
+
 }

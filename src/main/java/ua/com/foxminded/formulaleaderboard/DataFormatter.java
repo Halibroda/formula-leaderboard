@@ -3,9 +3,7 @@ package ua.com.foxminded.formulaleaderboard;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
-import java.util.Comparator;
+import java.util.stream.Collectors;
 
 public class DataFormatter {
 
@@ -27,14 +25,9 @@ public class DataFormatter {
             names.add(racer.getName());
             cars.add(racer.getCar());
         }
-        int nameRetreat = names.stream()
-                .map(String::length)
-                .max(Integer::compare)
-                .get() + 1 + DOT.length() + WHITESPACE.length();//all names
-        int carRetreat = cars.stream()
-                .map(String::length)
-                .max(Integer::compare)
-                .get() + 1;//all names
+        int nameRetreat = names.stream().collect(Collectors.summarizingInt(String::length)).getMax() + 1 + DOT.length()
+                + WHITESPACE.length();
+        int carRetreat = cars.stream().collect(Collectors.summarizingInt(String::length)).getMax() + 1;
         int linePoint = 0;
         for (int i = 0; i < racers.size(); i++) {
             if (i == 15) {
@@ -61,20 +54,11 @@ public class DataFormatter {
                 result.append(WHITESPACE);
             }
             result.append(VERTICAL_BAR);
-            result.append(String.format("%02d:%02d.%02d", duration.toMinutes() % 60, duration.getSeconds() % 60, duration.toMillis() % 1000));
+            result.append(String.format("%02d:%02d.%02d", duration.toMinutes() % 60, duration.getSeconds() % 60,
+                    duration.toMillis() % 1000));
             result.append(NEW_LINE);
             linePoint = 0;
         }
         return result.toString();
-    }
-
-    private static int calculateMaxLength(Map<String, List<String>> racers, int index) {
-        int maxLength = 0;
-        for (Entry<String, List<String>> entry : racers.entrySet()) {
-            if (entry.getValue().get(index).length() > maxLength) {
-                maxLength = entry.getValue().get(index).length();
-            }
-        }
-        return maxLength;
     }
 }
