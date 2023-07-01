@@ -1,7 +1,6 @@
 package ua.com.foxminded.formulaleaderboard;
 
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -13,52 +12,52 @@ public class DataFormatter {
     private static final String DOT = ".";
     private static final String NEW_LINE = System.lineSeparator();
 
-    private DataFormatter() {
-        throw new IllegalStateException("Utility class");
-    }
-
-    public static String format(List<Racer> racers) {
+    public String format(List<Racer> racers) {
         StringBuilder result = new StringBuilder();
-        List<String> names = new ArrayList<>();
-        List<String> cars = new ArrayList<>();
-        for (Racer racer : racers) {
-            names.add(racer.getName());
-            cars.add(racer.getCar());
-        }
-        int nameRetreat = names.stream().collect(Collectors.summarizingInt(String::length)).getMax() + 1 + DOT.length()
-                + WHITESPACE.length();
-        int carRetreat = cars.stream().collect(Collectors.summarizingInt(String::length)).getMax() + 1;
-        int linePoint = 0;
         for (int i = 0; i < racers.size(); i++) {
             if (i == 15) {
-                result.append(HYPHEN_LINE);
-                result.append(NEW_LINE);
+                result.append(HYPHEN_LINE + NEW_LINE);
             }
-            int number = i + 1;
-            Duration duration = racers.get(i).getLapTime();
-            result.append(Integer.toString(number));
-            result.append(DOT + WHITESPACE);
-            result.append(racers.get(i).getName());
-            linePoint += Integer.toString(number).length();
-            linePoint += 2;
-            linePoint += racers.get(i).getName().length();
-            for (int j = 0; j < nameRetreat - linePoint; j++) {
-                result.append(WHITESPACE);
-            }
-            linePoint = 0;
-            result.append(VERTICAL_BAR);
-            linePoint++;
-            result.append(racers.get(i).getCar());
-            linePoint += racers.get(i).getCar().length();
-            for (int j = 0; j < carRetreat - linePoint; j++) {
-                result.append(WHITESPACE);
-            }
-            result.append(VERTICAL_BAR);
-            result.append(String.format("%02d:%02d.%02d", duration.toMinutes() % 60, duration.getSeconds() % 60,
-                    duration.toMillis() % 1000));
-            result.append(NEW_LINE);
-            linePoint = 0;
+            result.append(formatNumber(i));
+            result.append(formatName(racers, i));
+            result.append(formatCar(racers, i));
+            result.append(formatTime(racers, i));
         }
         return result.toString();
+    }
+
+    private String formatNumber(int index) {
+        return Integer.toString(index + 1) + DOT + WHITESPACE;
+    }
+
+    private String formatName(List<Racer> racers, int index) {
+        StringBuilder result = new StringBuilder(racers.get(index).getName());
+        List<String> names = racers.stream().map(Racer::getName).collect(Collectors.toList());
+        int nameRetreat = names.stream().collect(Collectors.summarizingInt(String::length)).getMax();
+        int nameLenght = racers.get(index).getName().length();
+        int numberLenght =  Integer.toString(index + 1).length() - 1;
+        for (int j = 0; j < nameRetreat - nameLenght - numberLenght; j++) {
+            result.append(WHITESPACE);
+        }
+        result.append(VERTICAL_BAR);
+        return result.toString();
+    }
+
+    private String formatCar(List<Racer> racers, int index) {
+        StringBuilder result = new StringBuilder(racers.get(index).getCar());
+        List<String> cars = racers.stream().map(Racer::getCar).collect(Collectors.toList());
+        int carRetreat = cars.stream().collect(Collectors.summarizingInt(String::length)).getMax();
+        int carLenght = racers.get(index).getCar().length();
+        for (int j = 0; j < carRetreat - carLenght; j++) {
+            result.append(WHITESPACE);
+        }
+        result.append(VERTICAL_BAR);
+        return result.toString();
+    }
+
+    private String formatTime(List<Racer> racers, int index) {
+        Duration duration = racers.get(index).getLapTime();
+        return String.format("%02d:%02d.%02d", duration.toMinutes() % 60, duration.getSeconds() % 60,
+                duration.toMillis() % 1000) + NEW_LINE;
     }
 }

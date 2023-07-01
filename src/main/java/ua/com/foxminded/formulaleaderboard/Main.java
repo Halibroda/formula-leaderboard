@@ -1,8 +1,7 @@
 package ua.com.foxminded.formulaleaderboard;
 
-import static ua.com.foxminded.formulaleaderboard.DataFormatter.format;
 import static ua.com.foxminded.formulaleaderboard.DataProcessor.calculateTime;
-import static ua.com.foxminded.formulaleaderboard.DataReader.readFile;
+import static ua.com.foxminded.formulaleaderboard.DataReader.readUsingStream;
 
 import java.io.IOException;
 import java.time.Duration;
@@ -18,9 +17,9 @@ public class Main {
     public static void main(String[] args) {
         try {
             List<Racer> racers = new ArrayList<>();
-            Map<String, Duration> lapDuration = calculateTime(readFile("src/main/resources/start.log"),
-                    readFile("src/main/resources/end.log"));
-            Map<String, List<String>> racerNameCar = readFile("src/main/resources/abbreviations.txt");
+            Map<String, Duration> lapDuration = calculateTime(readUsingStream("src/main/resources/start.log"),
+                    readUsingStream("src/main/resources/end.log"));
+            Map<String, List<String>> racerNameCar = readUsingStream("src/main/resources/abbreviations.txt");
             for (Entry<String, Duration> entry : lapDuration.entrySet()) {
                 String abbreviation = entry.getKey();
                 String name = racerNameCar.get(abbreviation).get(0);
@@ -28,7 +27,8 @@ public class Main {
                 Duration lapTime = entry.getValue();
                 racers.add(new Racer(abbreviation, name, car, lapTime));
             }
-            System.out.println(format(
+            DataFormatter formatter = new DataFormatter();
+            System.out.println(formatter.format(
                     racers.stream().sorted(Comparator.comparing(Racer::getLapTime)).collect(Collectors.toList())));
         } catch (IOException e) {
             e.printStackTrace();

@@ -1,12 +1,14 @@
 package ua.com.foxminded.formulaleaderboard;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class DataReader {
 
@@ -14,27 +16,26 @@ public class DataReader {
         throw new IllegalStateException("Utility class");
     }
 
-    public static Map<String, List<String>> readFile(String filePath) throws IOException {
-        int dataStartIndex = 0;
-        if ("txt".equals(filePath.substring(filePath.length() - 3))) {
-            dataStartIndex = 4;
-        } else if ("log".equals(filePath.substring(filePath.length() - 3))) {
-            dataStartIndex = 3;
+    public static Map<String, List<String>> readUsingStream(String filePath) throws IOException {
+        Map<String, List<String>> data = new HashMap<>();
+        List<String> list = new ArrayList<>();
+        try (Stream<String> stream = Files.lines(Paths.get(filePath))) {
+            list = stream.collect(Collectors.toList());
+        } catch (IOException e) {
+            e.printStackTrace();
         }
-        Map<String, List<String>> data = new HashMap<String, List<String>>();
-        BufferedReader reader = new BufferedReader(new FileReader(filePath));
-        String line;
-        while ((line = reader.readLine()) != null) {
-            List<String> lineData = new ArrayList<String>();
+        for (String line : list) {
+            List<String> lineData = new ArrayList<>();
             String abbreviation = line.substring(0, 3);
-            line = line.substring(dataStartIndex);
-            lineData.add(line.split("_")[0]);
-            lineData.add(line.split("_")[1]);
+            line = line.substring(3);
+            String[] splitedLine = line.split("_");
+            for (String word : splitedLine) {
+                if (!"".equals(word)) {
+                    lineData.add(word);
+                }
+            }
             data.put(abbreviation, lineData);
         }
-        reader.close();
-
         return data;
     }
-
 }
