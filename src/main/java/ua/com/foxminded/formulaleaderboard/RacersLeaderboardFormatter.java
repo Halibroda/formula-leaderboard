@@ -33,7 +33,7 @@ public class RacersLeaderboardFormatter {
         List<String> names = racers.stream().map(Racer::getName).collect(Collectors.toList());
         int nameRetreat = names.stream().mapToInt(String::length).max().orElse(0);
         int nameLength = racers.get(index).getName().length();
-        int numberLength =  Integer.toString(index + 1).length() - 1;
+        int numberLength = Integer.toString(index + 1).length() - 1;
         String result;
         int width = nameRetreat - nameLength - numberLength;
         if (width > 0) {

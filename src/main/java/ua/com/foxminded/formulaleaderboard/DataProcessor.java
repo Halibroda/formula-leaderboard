@@ -26,7 +26,7 @@ public class DataProcessor {
         }
         return time;
     }
-    
+
     public static Map<String, List<String>> normalizeData(List<String> list) {
         Map<String, List<String>> data = new HashMap<>();
         for (String line : list) {
