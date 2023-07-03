@@ -7,10 +7,7 @@ import java.util.stream.Collectors;
 
 public class RacersLeaderboardFormatter {
 
-    private static final String WHITESPACE = " ";
     private static final String HYPHEN = "-";
-    private static final String VERTICAL_BAR = "|";
-    private static final String DOT = ".";
     private static final String NEW_LINE = System.lineSeparator();
 
     public String format(List<Racer> racers) {
