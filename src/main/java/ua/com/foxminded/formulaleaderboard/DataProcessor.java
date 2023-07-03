@@ -2,6 +2,7 @@ package ua.com.foxminded.formulaleaderboard;
 
 import java.time.Duration;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,5 +25,22 @@ public class DataProcessor {
             time.put(abbreviation, lapTime);
         }
         return time;
+    }
+    
+    public static Map<String, List<String>> normalizeData(List<String> list) {
+        Map<String, List<String>> data = new HashMap<>();
+        for (String line : list) {
+            List<String> lineData = new ArrayList<>();
+            String abbreviation = line.substring(0, 3);
+            line = line.substring(3);
+            String[] splitedLine = line.split("_");
+            for (String word : splitedLine) {
+                if (!"".equals(word)) {
+                    lineData.add(word);
+                }
+            }
+            data.put(abbreviation, lineData);
+        }
+        return data;
     }
 }

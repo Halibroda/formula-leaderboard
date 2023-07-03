@@ -1,7 +1,7 @@
 package ua.com.foxminded.formulaleaderboard;
 
 import static ua.com.foxminded.formulaleaderboard.DataProcessor.calculateTime;
-import static ua.com.foxminded.formulaleaderboard.DataReader.readUsingStream;
+import static ua.com.foxminded.formulaleaderboard.DataProcessor.normalizeData;
 
 import java.io.IOException;
 import java.time.Duration;
@@ -19,10 +19,11 @@ public class Main {
         List<Racer> racers = new ArrayList<>();
         Map<String, Duration> lapDuration = new HashMap<>();
         Map<String, List<String>> racerNameCar = new HashMap<>();
+        FileReader reader = new FileReader();
         try {
-            lapDuration = calculateTime(readUsingStream("src/main/resources/start.log"),
-                    readUsingStream("src/main/resources/end.log"));
-            racerNameCar = readUsingStream("src/main/resources/abbreviations.txt");
+            lapDuration = calculateTime(normalizeData(reader.readUsingStream("src/main/resources/start.log")),
+                    normalizeData(reader.readUsingStream("src/main/resources/end.log")));
+            racerNameCar = normalizeData(reader.readUsingStream("src/main/resources/abbreviations.txt"));
         } catch (IOException e) {
             e.printStackTrace();
         }
