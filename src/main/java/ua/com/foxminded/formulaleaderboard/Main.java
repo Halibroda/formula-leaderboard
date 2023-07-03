@@ -34,7 +34,7 @@ public class Main {
             Duration lapTime = entry.getValue();
             racers.add(new Racer(abbreviation, name, car, lapTime));
         }
-        DataFormatter formatter = new DataFormatter();
+        RacersLeaderboardFormatter formatter = new RacersLeaderboardFormatter();
         System.out.println(formatter
                 .format(racers.stream().sorted(Comparator.comparing(Racer::getLapTime)).collect(Collectors.toList())));
     }
