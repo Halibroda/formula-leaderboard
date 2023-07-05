@@ -7,7 +7,6 @@ import java.io.IOException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -17,16 +16,19 @@ public class Main {
 
     public static void main(String[] args) {
         List<Racer> racers = new ArrayList<>();
-        Map<String, Duration> lapDuration = new HashMap<>();
-        Map<String, List<String>> racerNameCar = new HashMap<>();
         FileReader reader = new FileReader();
+        List<String> startTime = new ArrayList<>();
+        List<String> endTime = new ArrayList<>();
+        List<String> abbreviations = new ArrayList<>();
         try {
-            lapDuration = calculateTime(normalizeData(reader.readUsingStream("src/main/resources/start.log")),
-                    normalizeData(reader.readUsingStream("src/main/resources/end.log")));
-            racerNameCar = normalizeData(reader.readUsingStream("src/main/resources/abbreviations.txt"));
+            startTime = reader.readUsingStream("src/main/resources/start.log");
+            endTime = reader.readUsingStream("src/main/resources/end.log");
+            abbreviations = reader.readUsingStream("src/main/resources/abbreviations.txt");
         } catch (IOException e) {
             e.printStackTrace();
         }
+        Map<String, Duration> lapDuration = calculateTime(normalizeData(startTime), normalizeData(endTime));
+        Map<String, List<String>> racerNameCar = normalizeData(abbreviations);
         for (Entry<String, Duration> entry : lapDuration.entrySet()) {
             String abbreviation = entry.getKey();
             String name = racerNameCar.get(abbreviation).get(0);

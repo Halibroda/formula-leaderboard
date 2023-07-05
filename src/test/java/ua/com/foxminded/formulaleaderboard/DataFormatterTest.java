@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 class DataFormatterTest {
 
-    private DataFormatter formatter = new DataFormatter();
+    private RacersLeaderboardFormatter formatter = new RacersLeaderboardFormatter();
     
     @Test
     void format_racersOne_correctLine() {
