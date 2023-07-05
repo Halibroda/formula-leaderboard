@@ -48,7 +48,7 @@ class DataProcessorTest {
         Assertions.assertEquals(Duration.ofSeconds(9), result.get("C"));
         Assertions.assertEquals(Duration.ofSeconds(61), result.get("D"));
     }
-    
+
     @Test
     void calculateTime_differenceInMillis_correctDifference() {
         Map<String, List<String>> startTime = new HashMap<>();
@@ -67,5 +67,5 @@ class DataProcessorTest {
         Assertions.assertEquals(Duration.ofMillis(100), result.get("C"));
         Assertions.assertEquals(Duration.ofMillis(300), result.get("D"));
     }
-    
+
 }

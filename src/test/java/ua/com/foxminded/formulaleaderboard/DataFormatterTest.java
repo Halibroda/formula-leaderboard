@@ -11,14 +11,14 @@ import org.junit.jupiter.api.Test;
 class DataFormatterTest {
 
     private RacersLeaderboardFormatter formatter = new RacersLeaderboardFormatter();
-    
+
     @Test
     void format_racersOne_correctLine() {
         List<Racer> racers = new ArrayList<>();
         racers.add(new Racer("LKN", "Liade Kased", "Nano Super fast car", Duration.ofMinutes(10)));
         racers.add(new Racer("DRR", "Daniel Ricciardo", "RED BULL RACING TAG HEUER", Duration.ofMinutes(11)));
         racers.add(new Racer("KRF", "Kimi Raikkonen", "FERRARI", Duration.ofMinutes(12)));
-        
+
         StringBuilder expected = new StringBuilder();
         expected.append("1. Liade Kased     |Nano Super fast car      |10:00.00" + System.lineSeparator());
         expected.append("2. Daniel Ricciardo|RED BULL RACING TAG HEUER|11:00.00" + System.lineSeparator());
@@ -32,7 +32,7 @@ class DataFormatterTest {
         StringBuilder expected = new StringBuilder();
         assertEquals(expected.toString(), formatter.format(racers));
     }
-    
+
     @Test
     void format_singleLatterRacers_correctLine() {
         List<Racer> racers = new ArrayList<>();
@@ -43,7 +43,7 @@ class DataFormatterTest {
         racers.add(new Racer("D", "D", "D", Duration.ofMinutes(14)));
         racers.add(new Racer("F", "F", "A", Duration.ofMinutes(15)));
         racers.add(new Racer("B", "G", "G", Duration.ofMinutes(16)));
-        
+
         StringBuilder expected = new StringBuilder();
         expected.append("1. L|N|10:00.00" + System.lineSeparator());
         expected.append("2. D|R|11:00.00" + System.lineSeparator());
@@ -54,7 +54,7 @@ class DataFormatterTest {
         expected.append("7. G|G|16:00.00" + System.lineSeparator());
         assertEquals(expected.toString(), formatter.format(racers));
     }
-    
+
     @Test
     void format_manyRacers_correctLine() {
         List<Racer> racers = new ArrayList<>();
@@ -88,7 +88,7 @@ class DataFormatterTest {
         racers.add(new Racer("A", "A", "A", Duration.ofMinutes(10)));
         racers.add(new Racer("A", "A", "A", Duration.ofMinutes(10)));
         racers.add(new Racer("A", "A", "A", Duration.ofMinutes(10)));
-        
+
         StringBuilder expected = new StringBuilder();
         expected.append("1. A|A|10:00.00" + System.lineSeparator());
         expected.append("2. A|A|10:00.00" + System.lineSeparator());
