@@ -3,20 +3,16 @@ package ua.com.foxminded.formulaleaderboard;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class FileReader {
 
-    public List<String> readUsingStream(String filePath) throws IOException {
-        List<String> list = new ArrayList<>();
-        try (Stream<String> stream = Files.lines(Paths.get(filePath))) {
-            list = stream.collect(Collectors.toList());
+    public Stream<String> readUsingStream(String filePath) throws IOException {
+        try {
+            return Files.lines(Paths.get(filePath));
         } catch (IOException e) {
             e.printStackTrace();
+            throw e;
         }
-        return list;
     }
 }
