@@ -3,10 +3,10 @@ package ua.com.foxminded.formulaleaderboard;
 import static ua.com.foxminded.formulaleaderboard.DataProcessor.calculateTime;
 import static ua.com.foxminded.formulaleaderboard.DataProcessor.normalizeData;
 import static ua.com.foxminded.formulaleaderboard.DataProcessor.composeData;
+import static ua.com.foxminded.formulaleaderboard.DataProcessor.sortRacersByLapTime;
 
 import java.io.IOException;
 import java.time.Duration;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -31,6 +31,14 @@ public class Main {
         List<Racer> racers = composeData(lapDuration, racerNameCar);
         RacersLeaderboardFormatter formatter = new RacersLeaderboardFormatter();
         System.out.println(formatter
-                .format(racers.stream().sorted(Comparator.comparing(Racer::getLapTime)).collect(Collectors.toList())));
+                .format(sortRacersByLapTime(racers)));
     }
+    
+//    public static void main(String[] args) {
+//        RacerService racerService = new RacerService(reader);
+//        List<Racer> racers = racerService.getRacers("start.log", "end.log", "abbreviations.txt");
+//        RacersLeaderboardFormatter formatter = new RacersLeaderboardFormatter();
+//        System.out.println(formatter.format(racers);
+//
+//    }
 }

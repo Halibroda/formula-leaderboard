@@ -3,6 +3,7 @@ package ua.com.foxminded.formulaleaderboard;
 import java.time.Duration;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -53,5 +54,9 @@ public class DataProcessor {
             Duration lapTime = entry.getValue();
             return new Racer(abbreviation, name, car, lapTime);
         }).collect(Collectors.toList());
+    }
+    
+    public static List<Racer> sortRacersByLapTime(List<Racer> racers) {
+        return racers.stream().sorted(Comparator.comparing(Racer::getLapTime)).collect(Collectors.toList());
     }
 }
