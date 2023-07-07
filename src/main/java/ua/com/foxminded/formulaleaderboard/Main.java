@@ -30,10 +30,9 @@ public class Main {
         Map<String, List<String>> racerNameCar = normalizeData(abbreviations);
         List<Racer> racers = composeData(lapDuration, racerNameCar);
         RacersLeaderboardFormatter formatter = new RacersLeaderboardFormatter();
-        System.out.println(formatter
-                .format(sortRacersByLapTime(racers)));
+        System.out.println(formatter.format(sortRacersByLapTime(racers), 1));
     }
-    
+
 //    public static void main(String[] args) {
 //        RacerService racerService = new RacerService(reader);
 //        List<Racer> racers = racerService.getRacers("start.log", "end.log", "abbreviations.txt");
