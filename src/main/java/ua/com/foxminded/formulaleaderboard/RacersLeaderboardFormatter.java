@@ -2,6 +2,8 @@ package ua.com.foxminded.formulaleaderboard;
 
 import java.util.Collections;
 import java.util.List;
+import static ua.com.foxminded.formulaleaderboard.DataProcessor.getMaxNameLength;
+import static ua.com.foxminded.formulaleaderboard.DataProcessor.getMaxCarLength;
 
 public class RacersLeaderboardFormatter {
 
@@ -46,13 +48,5 @@ public class RacersLeaderboardFormatter {
                     racer.getLapTime().toMillis() % 1000));
         }
         return result.toString();
-    }
-
-    private int getMaxNameLength(List<Racer> racers) {
-        return racers.stream().mapToInt(r -> r.getName().length()).max().orElse(0);
-    }
-
-    private int getMaxCarLength(List<Racer> racers) {
-        return racers.stream().mapToInt(r -> r.getCar().length()).max().orElse(0);
     }
 }

@@ -59,4 +59,12 @@ public class DataProcessor {
     public static List<Racer> sortRacersByLapTime(List<Racer> racers) {
         return racers.stream().sorted(Comparator.comparing(Racer::getLapTime)).collect(Collectors.toList());
     }
+    
+    public static int getMaxNameLength(List<Racer> racers) {
+        return racers.stream().mapToInt(r -> r.getName().length()).max().orElse(0);
+    }
+
+    public static int getMaxCarLength(List<Racer> racers) {
+        return racers.stream().mapToInt(r -> r.getCar().length()).max().orElse(0);
+    }
 }
