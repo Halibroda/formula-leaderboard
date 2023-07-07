@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.stream.Collectors;
 
 public class DataProcessor {
 
@@ -42,5 +43,15 @@ public class DataProcessor {
             data.put(abbreviation, lineData);
         }
         return data;
+    }
+
+    public static List<Racer> composeData(Map<String, Duration> lapDuration, Map<String, List<String>> racerNameCar) {
+        return lapDuration.entrySet().stream().map(entry -> {
+            String abbreviation = entry.getKey();
+            String name = racerNameCar.get(abbreviation).get(0);
+            String car = racerNameCar.get(abbreviation).get(1);
+            Duration lapTime = entry.getValue();
+            return new Racer(abbreviation, name, car, lapTime);
+        }).collect(Collectors.toList());
     }
 }
