@@ -31,6 +31,7 @@ public class Main {
         List<Racer> racers = composeData(lapDuration, racerNameCar);
         RacersLeaderboardFormatter formatter = new RacersLeaderboardFormatter();
         System.out.println(formatter.format(sortRacersByLapTime(racers), 1));
+        System.out.println(formatter.format(sortRacersByLapTime(racers)));
     }
 
 //    public static void main(String[] args) {
