@@ -1,6 +1,7 @@
 package ua.com.foxminded.formulaleaderboard;
 
 import java.time.Duration;
+import java.util.Objects;
 
 public class Racer {
 
@@ -47,4 +48,21 @@ public class Racer {
     public void setLapTime(Duration lapTime) {
         this.lapTime = lapTime;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o)
+            return true;
+        if (o == null || getClass() != o.getClass())
+            return false;
+        Racer racer = (Racer) o;
+        return Objects.equals(abbreviation, racer.abbreviation) && Objects.equals(name, racer.name)
+                && Objects.equals(car, racer.car) && Objects.equals(lapTime, racer.lapTime);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(abbreviation, name, car, lapTime);
+    }
+
 }

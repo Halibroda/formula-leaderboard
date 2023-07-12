@@ -12,12 +12,13 @@ public class RacersLeaderboardFormatter {
 
     public String format(List<Racer> racers) {
         StringBuilder result = new StringBuilder();
-        String lineFormat = "%s. %-" + getMaxNameLength(racers) + "s|%-" + getMaxCarLength(racers) + "s|%02d:%02d.%02d"
-                + NEW_LINE;
+        String lineFormat = "%-" + Integer.toString(racers.size()).length() + "s. %-" + getMaxNameLength(racers)
+                + "s|%-" + getMaxCarLength(racers) + "s|%02d:%02d.%02d" + NEW_LINE;
         int dividingLineIndex = 15;
         for (int i = 0; i < racers.size(); i++) {
             if (i == dividingLineIndex) {
-                int lineLength = result.length() / dividingLineIndex - 1;
+                int hyphenLineFixIndex = 2;
+                int lineLength = result.length() / dividingLineIndex - hyphenLineFixIndex;
                 result.append(String.join("", Collections.nCopies(lineLength, HYPHEN)));
                 result.append(NEW_LINE);
             }
@@ -34,11 +35,12 @@ public class RacersLeaderboardFormatter {
             throw new IllegalArgumentException("dividingLineIndex must be greater than 0");
         }
         StringBuilder result = new StringBuilder();
-        String lineFormat = "%s. %-" + getMaxNameLength(racers) + "s|%-" + getMaxCarLength(racers) + "s|%02d:%02d.%02d"
-                + NEW_LINE;
+        String lineFormat = "%-" + Integer.toString(racers.size()).length() + "s. %-" + getMaxNameLength(racers)
+                + "s|%-" + getMaxCarLength(racers) + "s|%02d:%02d.%02d" + NEW_LINE;
         for (int i = 0; i < racers.size(); i++) {
             if (i == dividingLineIndex) {
-                int lineLength = dividingLineIndex == 0 ? result.length() : result.length() / dividingLineIndex - 1;
+                int hyphenLineFixIndex = 2;
+                int lineLength = result.length() / dividingLineIndex - hyphenLineFixIndex;
                 result.append(String.join("", Collections.nCopies(lineLength, HYPHEN)));
                 result.append(NEW_LINE);
             }

@@ -22,8 +22,9 @@ class DataFormatterTest {
         StringBuilder expected = new StringBuilder();
         expected.append("1. Liade Kased     |Nano Super fast car      |10:00.00" + System.lineSeparator());
         expected.append("2. Daniel Ricciardo|RED BULL RACING TAG HEUER|11:00.00" + System.lineSeparator());
+        expected.append("------------------------------------------------------" + System.lineSeparator());
         expected.append("3. Kimi Raikkonen  |FERRARI                  |12:00.00" + System.lineSeparator());
-        assertEquals(expected.toString(), formatter.format(racers));
+        assertEquals(expected.toString(), formatter.format(racers, 2));
     }
 
     @Test
@@ -90,22 +91,22 @@ class DataFormatterTest {
         racers.add(new Racer("A", "A", "A", Duration.ofMinutes(10)));
 
         StringBuilder expected = new StringBuilder();
-        expected.append("1. A|A|10:00.00" + System.lineSeparator());
-        expected.append("2. A|A|10:00.00" + System.lineSeparator());
-        expected.append("3. A|A|10:00.00" + System.lineSeparator());
-        expected.append("4. A|A|10:00.00" + System.lineSeparator());
-        expected.append("5. A|A|10:00.00" + System.lineSeparator());
-        expected.append("6. A|A|10:00.00" + System.lineSeparator());
-        expected.append("7. A|A|10:00.00" + System.lineSeparator());
-        expected.append("8. A|A|10:00.00" + System.lineSeparator());
-        expected.append("9. A|A|10:00.00" + System.lineSeparator());
+        expected.append("1 . A|A|10:00.00" + System.lineSeparator());
+        expected.append("2 . A|A|10:00.00" + System.lineSeparator());
+        expected.append("3 . A|A|10:00.00" + System.lineSeparator());
+        expected.append("4 . A|A|10:00.00" + System.lineSeparator());
+        expected.append("5 . A|A|10:00.00" + System.lineSeparator());
+        expected.append("6 . A|A|10:00.00" + System.lineSeparator());
+        expected.append("7 . A|A|10:00.00" + System.lineSeparator());
+        expected.append("8 . A|A|10:00.00" + System.lineSeparator());
+        expected.append("9 . A|A|10:00.00" + System.lineSeparator());
         expected.append("10. A|A|10:00.00" + System.lineSeparator());
         expected.append("11. A|A|10:00.00" + System.lineSeparator());
         expected.append("12. A|A|10:00.00" + System.lineSeparator());
         expected.append("13. A|A|10:00.00" + System.lineSeparator());
         expected.append("14. A|A|10:00.00" + System.lineSeparator());
         expected.append("15. A|A|10:00.00" + System.lineSeparator());
-        expected.append("-------------------------------------------------------" + System.lineSeparator());
+        expected.append("----------------" + System.lineSeparator());
         expected.append("16. A|A|10:00.00" + System.lineSeparator());
         expected.append("17. A|A|10:00.00" + System.lineSeparator());
         expected.append("18. A|A|10:00.00" + System.lineSeparator());
