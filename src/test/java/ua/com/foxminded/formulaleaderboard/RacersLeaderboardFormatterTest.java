@@ -127,18 +127,18 @@ class RacersLeaderboardFormatterTest {
     }
 
     @Test
-    void getMaxNameLength_someRacersNames_maxLengthOfRacerNames() {
+    void getMaxPropertyLength_someRacersNames_maxLengthOfRacerNames() {
         List<Racer> racers = new ArrayList<>();
         racers.add(new Racer("R1", "John", "Car1", Duration.ofSeconds(330)));
         racers.add(new Racer("R2", "Mike", "Car2", Duration.ofSeconds(225)));
         racers.add(new Racer("R3", "Alice", "Car3", Duration.ofSeconds(620)));
-        int result = getMaxPropertyLength(racers,
+        int result = formatter.getMaxPropertyLength(racers,
                 r -> r.getName().length() + Integer.toString(racers.indexOf(r) + 1).length() - 1);
-        Assertions.assertEquals(5, result);
+        assertEquals(5, result);
     }
 
     @Test
-    void getMaxNameLength_singleLetterRacersNames_maxLengthOfRacerNames() {
+    void getMaxPropertyLength_singleLetterRacersNames_maxLengthOfRacerNames() {
         List<Racer> racers = new ArrayList<>();
         racers.add(new Racer("R1", "A", "Car1", Duration.ofSeconds(330)));
         racers.add(new Racer("R2", "B", "Car2", Duration.ofSeconds(225)));
@@ -149,7 +149,7 @@ class RacersLeaderboardFormatterTest {
     }
 
     @Test
-    void getMaxCarLength_someRacersCars_maxLengthOfCarNames() {
+    void getMaxPropertyLength_someRacersCars_maxLengthOfCarNames() {
         List<Racer> racers = new ArrayList<>();
         racers.add(new Racer("R1", "John", "Car1", Duration.ofSeconds(330)));
         racers.add(new Racer("R2", "Mike", "Car2", Duration.ofSeconds(225)));
@@ -159,7 +159,7 @@ class RacersLeaderboardFormatterTest {
     }
 
     @Test
-    void getMaxCarLength_singleLetterRacersCars_maxLengthOfCarNames() {
+    void getMaxPropertyLength_singleLetterRacersCars_maxLengthOfCarNames() {
         List<Racer> racers = new ArrayList<>();
         racers.add(new Racer("R1", "John", "F", Duration.ofSeconds(330)));
         racers.add(new Racer("R2", "Mike", "P", Duration.ofSeconds(225)));
