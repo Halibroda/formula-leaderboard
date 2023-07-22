@@ -9,7 +9,7 @@ import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-class DataFormatterTest {
+class RacersLeaderboardFormatterTest {
 
     private RacersLeaderboardFormatter formatter = new RacersLeaderboardFormatter();
 
