@@ -1,18 +1,19 @@
 package ua.com.foxminded.formulaleaderboard;
 
 import java.io.BufferedReader;
+import java.io.FileNotFoundException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.stream.Stream;
 
 public class FileReader {
 
-    public Stream<String> readUsingStream(String fileName) {
-        InputStream ioStream = this.getClass().getClassLoader().getResourceAsStream(fileName);
-        if (ioStream == null) {
-            throw new IllegalArgumentException(fileName + " is not found");
+    public Stream<String> readAsStream(String fileName) throws FileNotFoundException {
+        InputStream fileStream = this.getClass().getClassLoader().getResourceAsStream(fileName);
+        if (fileStream == null) {
+            throw new FileNotFoundException(fileName + " is not found");
         }
-        BufferedReader reader = new BufferedReader(new InputStreamReader(ioStream));
+        BufferedReader reader = new BufferedReader(new InputStreamReader(fileStream));
         return reader.lines();
     }
 }

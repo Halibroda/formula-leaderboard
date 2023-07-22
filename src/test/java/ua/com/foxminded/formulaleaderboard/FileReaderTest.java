@@ -8,11 +8,12 @@ import org.junit.jupiter.api.Test;
 
 class FileReaderTest {
 
+    FileReader fileReader = new FileReader();
+    
     @Test
     void readUsingStream_threeLineFile_correctStream() throws IOException {
-        FileReader fileReader = new FileReader();
         String fileName = "testFile.txt";
-        Stream<String> lines = fileReader.readUsingStream(fileName);
+        Stream<String> lines = fileReader.readAsStream(fileName);
         Assertions.assertNotNull(lines);
         String[] expectedLines = { "Line 1", "Line 2", "Line 3" };
         Assertions.assertArrayEquals(expectedLines, lines.toArray());
@@ -20,8 +21,7 @@ class FileReaderTest {
 
     @Test
     void readUsingStream_nonExistentFile_errorMassage() {
-        FileReader fileReader = new FileReader();
         String fileName = "nonexistentFile.txt";
-        Assertions.assertThrows(IllegalArgumentException.class, () -> fileReader.readUsingStream(fileName));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> fileReader.readAsStream(fileName));
     }
 }

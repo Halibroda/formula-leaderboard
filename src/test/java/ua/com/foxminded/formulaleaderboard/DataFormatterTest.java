@@ -13,7 +13,7 @@ class DataFormatterTest {
     private RacersLeaderboardFormatter formatter = new RacersLeaderboardFormatter();
 
     @Test
-    void format_racersOne_correctLine() {
+    void format_ThreeRacers_correctLine() {
         List<Racer> racers = new ArrayList<>();
         racers.add(new Racer("LKN", "Liade Kased", "Nano Super fast car", Duration.ofMinutes(10)));
         racers.add(new Racer("DRR", "Daniel Ricciardo", "RED BULL RACING TAG HEUER", Duration.ofMinutes(11)));
@@ -22,7 +22,7 @@ class DataFormatterTest {
         StringBuilder expected = new StringBuilder();
         expected.append("1. Liade Kased     |Nano Super fast car      |10:00.00" + System.lineSeparator());
         expected.append("2. Daniel Ricciardo|RED BULL RACING TAG HEUER|11:00.00" + System.lineSeparator());
-        expected.append("------------------------------------------------------" + System.lineSeparator());
+        expected.append("-------------------------------------------------------" + System.lineSeparator());
         expected.append("3. Kimi Raikkonen  |FERRARI                  |12:00.00" + System.lineSeparator());
         assertEquals(expected.toString(), formatter.format(racers, 2));
     }
@@ -106,7 +106,7 @@ class DataFormatterTest {
         expected.append("13. A|A|10:00.00" + System.lineSeparator());
         expected.append("14. A|A|10:00.00" + System.lineSeparator());
         expected.append("15. A|A|10:00.00" + System.lineSeparator());
-        expected.append("----------------" + System.lineSeparator());
+        expected.append("-----------------" + System.lineSeparator());
         expected.append("16. A|A|10:00.00" + System.lineSeparator());
         expected.append("17. A|A|10:00.00" + System.lineSeparator());
         expected.append("18. A|A|10:00.00" + System.lineSeparator());
