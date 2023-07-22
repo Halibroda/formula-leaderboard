@@ -132,7 +132,7 @@ class RacersLeaderboardFormatterTest {
         racers.add(new Racer("R1", "John", "Car1", Duration.ofSeconds(330)));
         racers.add(new Racer("R2", "Mike", "Car2", Duration.ofSeconds(225)));
         racers.add(new Racer("R3", "Alice", "Car3", Duration.ofSeconds(620)));
-        int result = DataProcessor.getMaxNameLength(racers);
+        int result = getMaxPropertyLength(racers, r -> r.getName().length() + Integer.toString(racers.indexOf(r) + 1).length() - 1);
         Assertions.assertEquals(5, result);
     }
 
@@ -142,7 +142,7 @@ class RacersLeaderboardFormatterTest {
         racers.add(new Racer("R1", "A", "Car1", Duration.ofSeconds(330)));
         racers.add(new Racer("R2", "B", "Car2", Duration.ofSeconds(225)));
         racers.add(new Racer("R3", "C", "Car3", Duration.ofSeconds(620)));
-        int result = DataProcessor.getMaxNameLength(racers);
+        int result = getMaxPropertyLength(racers, r -> r.getName().length() + Integer.toString(racers.indexOf(r) + 1).length() - 1);
         Assertions.assertEquals(1, result);
     }
 
@@ -152,7 +152,7 @@ class RacersLeaderboardFormatterTest {
         racers.add(new Racer("R1", "John", "Car1", Duration.ofSeconds(330)));
         racers.add(new Racer("R2", "Mike", "Car2", Duration.ofSeconds(225)));
         racers.add(new Racer("R3", "Alice", "Car3", Duration.ofSeconds(620)));
-        int result = DataProcessor.getMaxCarLength(racers);
+        int result = getMaxPropertyLength(racers, r -> r.getCar().length());
         Assertions.assertEquals(4, result);
     }
 
@@ -162,7 +162,7 @@ class RacersLeaderboardFormatterTest {
         racers.add(new Racer("R1", "John", "F", Duration.ofSeconds(330)));
         racers.add(new Racer("R2", "Mike", "P", Duration.ofSeconds(225)));
         racers.add(new Racer("R3", "Alice", "M", Duration.ofSeconds(620)));
-        int result = DataProcessor.getMaxCarLength(racers);
+        int result = getMaxPropertyLength(racers, r -> r.getCar().length());
         Assertions.assertEquals(1, result);
     }
 }
