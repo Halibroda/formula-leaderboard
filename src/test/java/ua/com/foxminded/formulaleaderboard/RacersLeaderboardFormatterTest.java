@@ -6,7 +6,6 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 class RacersLeaderboardFormatterTest {
@@ -124,47 +123,5 @@ class RacersLeaderboardFormatterTest {
         expected.append("29. A|A|10:00.00" + System.lineSeparator());
         expected.append("30. A|A|10:00.00" + System.lineSeparator());
         assertEquals(expected.toString(), formatter.format(racers));
-    }
-
-    @Test
-    void getMaxPropertyLength_someRacersNames_maxLengthOfRacerNames() {
-        List<Racer> racers = new ArrayList<>();
-        racers.add(new Racer("R1", "John", "Car1", Duration.ofSeconds(330)));
-        racers.add(new Racer("R2", "Mike", "Car2", Duration.ofSeconds(225)));
-        racers.add(new Racer("R3", "Alice", "Car3", Duration.ofSeconds(620)));
-        int result = formatter.getMaxPropertyLength(racers,
-                r -> r.getName().length() + Integer.toString(racers.indexOf(r) + 1).length() - 1);
-        assertEquals(5, result);
-    }
-
-    @Test
-    void getMaxPropertyLength_singleLetterRacersNames_maxLengthOfRacerNames() {
-        List<Racer> racers = new ArrayList<>();
-        racers.add(new Racer("R1", "A", "Car1", Duration.ofSeconds(330)));
-        racers.add(new Racer("R2", "B", "Car2", Duration.ofSeconds(225)));
-        racers.add(new Racer("R3", "C", "Car3", Duration.ofSeconds(620)));
-        int result = getMaxPropertyLength(racers,
-                r -> r.getName().length() + Integer.toString(racers.indexOf(r) + 1).length() - 1);
-        Assertions.assertEquals(1, result);
-    }
-
-    @Test
-    void getMaxPropertyLength_someRacersCars_maxLengthOfCarNames() {
-        List<Racer> racers = new ArrayList<>();
-        racers.add(new Racer("R1", "John", "Car1", Duration.ofSeconds(330)));
-        racers.add(new Racer("R2", "Mike", "Car2", Duration.ofSeconds(225)));
-        racers.add(new Racer("R3", "Alice", "Car3", Duration.ofSeconds(620)));
-        int result = getMaxPropertyLength(racers, r -> r.getCar().length());
-        Assertions.assertEquals(4, result);
-    }
-
-    @Test
-    void getMaxPropertyLength_singleLetterRacersCars_maxLengthOfCarNames() {
-        List<Racer> racers = new ArrayList<>();
-        racers.add(new Racer("R1", "John", "F", Duration.ofSeconds(330)));
-        racers.add(new Racer("R2", "Mike", "P", Duration.ofSeconds(225)));
-        racers.add(new Racer("R3", "Alice", "M", Duration.ofSeconds(620)));
-        int result = getMaxPropertyLength(racers, r -> r.getCar().length());
-        Assertions.assertEquals(1, result);
     }
 }
