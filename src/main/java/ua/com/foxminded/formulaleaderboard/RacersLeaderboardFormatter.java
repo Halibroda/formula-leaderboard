@@ -11,7 +11,9 @@ public class RacersLeaderboardFormatter {
 
     public String format(List<Racer> racers) {
         StringBuilder result = new StringBuilder();
-        String lineFormat = "%-" + Integer.toString(racers.size()).length() + "s. %-" + getMaxPropertyLength(racers, r -> r.getName().length() + Integer.toString(racers.indexOf(r) + 1).length() - 1)
+        String lineFormat = "%-" + Integer.toString(racers.size()).length() + "s. %-"
+                + getMaxPropertyLength(racers,
+                        r -> r.getName().length() + Integer.toString(racers.indexOf(r) + 1).length() - 1)
                 + "s|%-" + getMaxPropertyLength(racers, r -> r.getCar().length()) + "s|%02d:%02d.%02d" + NEW_LINE;
         int eliminatedCarsIndex = 15;
         int lengthOfLine = 0;
@@ -37,7 +39,9 @@ public class RacersLeaderboardFormatter {
             throw new IllegalArgumentException("dividingLineIndex must be greater than 0");
         }
         StringBuilder result = new StringBuilder();
-        String lineFormat = "%-" + Integer.toString(racers.size()).length() + "s. %-" + getMaxPropertyLength(racers, r -> r.getName().length() + Integer.toString(racers.indexOf(r) + 1).length() - 1)
+        String lineFormat = "%-" + Integer.toString(racers.size()).length() + "s. %-"
+                + getMaxPropertyLength(racers,
+                        r -> r.getName().length() + Integer.toString(racers.indexOf(r) + 1).length() - 1)
                 + "s|%-" + getMaxPropertyLength(racers, r -> r.getCar().length()) + "s|%02d:%02d.%02d" + NEW_LINE;
         int lengthOfLine = 0;
         for (int i = 0; i < racers.size(); i++) {
@@ -56,11 +60,8 @@ public class RacersLeaderboardFormatter {
         }
         return result.toString();
     }
-    
+
     private static <T> int getMaxPropertyLength(List<T> objects, ToIntFunction<T> propertyExtractor) {
-        return objects.stream()
-                .mapToInt(propertyExtractor)
-                .max()
-                .orElse(0);
+        return objects.stream().mapToInt(propertyExtractor).max().orElse(0);
     }
 }

@@ -125,14 +125,15 @@ class RacersLeaderboardFormatterTest {
         expected.append("30. A|A|10:00.00" + System.lineSeparator());
         assertEquals(expected.toString(), formatter.format(racers));
     }
-  //TODO change to getMaxProperty
+
     @Test
     void getMaxNameLength_someRacersNames_maxLengthOfRacerNames() {
         List<Racer> racers = new ArrayList<>();
         racers.add(new Racer("R1", "John", "Car1", Duration.ofSeconds(330)));
         racers.add(new Racer("R2", "Mike", "Car2", Duration.ofSeconds(225)));
         racers.add(new Racer("R3", "Alice", "Car3", Duration.ofSeconds(620)));
-        int result = getMaxPropertyLength(racers, r -> r.getName().length() + Integer.toString(racers.indexOf(r) + 1).length() - 1);
+        int result = getMaxPropertyLength(racers,
+                r -> r.getName().length() + Integer.toString(racers.indexOf(r) + 1).length() - 1);
         Assertions.assertEquals(5, result);
     }
 
@@ -142,7 +143,8 @@ class RacersLeaderboardFormatterTest {
         racers.add(new Racer("R1", "A", "Car1", Duration.ofSeconds(330)));
         racers.add(new Racer("R2", "B", "Car2", Duration.ofSeconds(225)));
         racers.add(new Racer("R3", "C", "Car3", Duration.ofSeconds(620)));
-        int result = getMaxPropertyLength(racers, r -> r.getName().length() + Integer.toString(racers.indexOf(r) + 1).length() - 1);
+        int result = getMaxPropertyLength(racers,
+                r -> r.getName().length() + Integer.toString(racers.indexOf(r) + 1).length() - 1);
         Assertions.assertEquals(1, result);
     }
 

@@ -25,7 +25,8 @@ class RacerServiceTest {
 
     @InjectMocks
     private RacerService racerService;
-    //TODO rename tests
+
+    // TODO rename tests
     @Test
     void testGetRacers() throws FileNotFoundException {
         MockitoAnnotations.openMocks(this);
@@ -57,7 +58,8 @@ class RacerServiceTest {
         assertThrows(IllegalArgumentException.class,
                 () -> racerService.getRacers(startFilePath, endFilePath, abbreviationsFilePath));
     }
-    //TODO rework tests
+
+    // TODO rework tests
     @Test
     void calculateTime_differenceInMinutes_correctDifference() {
         Map<String, List<String>> startTime = new HashMap<>();

@@ -64,7 +64,7 @@ public class RacerService {
         }
         return data;
     }
-    
+
     private static List<Racer> sortRacersByLapTime(List<Racer> racers) {
         return racers.stream().sorted(Comparator.comparing(Racer::getLapTime)).collect(Collectors.toList());
     }
