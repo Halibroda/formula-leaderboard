@@ -6,6 +6,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 class DataFormatterTest {
@@ -123,5 +124,45 @@ class DataFormatterTest {
         expected.append("29. A|A|10:00.00" + System.lineSeparator());
         expected.append("30. A|A|10:00.00" + System.lineSeparator());
         assertEquals(expected.toString(), formatter.format(racers));
+    }
+  //TODO change to getMaxProperty
+    @Test
+    void getMaxNameLength_someRacersNames_maxLengthOfRacerNames() {
+        List<Racer> racers = new ArrayList<>();
+        racers.add(new Racer("R1", "John", "Car1", Duration.ofSeconds(330)));
+        racers.add(new Racer("R2", "Mike", "Car2", Duration.ofSeconds(225)));
+        racers.add(new Racer("R3", "Alice", "Car3", Duration.ofSeconds(620)));
+        int result = DataProcessor.getMaxNameLength(racers);
+        Assertions.assertEquals(5, result);
+    }
+
+    @Test
+    void getMaxNameLength_singleLetterRacersNames_maxLengthOfRacerNames() {
+        List<Racer> racers = new ArrayList<>();
+        racers.add(new Racer("R1", "A", "Car1", Duration.ofSeconds(330)));
+        racers.add(new Racer("R2", "B", "Car2", Duration.ofSeconds(225)));
+        racers.add(new Racer("R3", "C", "Car3", Duration.ofSeconds(620)));
+        int result = DataProcessor.getMaxNameLength(racers);
+        Assertions.assertEquals(1, result);
+    }
+
+    @Test
+    void getMaxCarLength_someRacersCars_maxLengthOfCarNames() {
+        List<Racer> racers = new ArrayList<>();
+        racers.add(new Racer("R1", "John", "Car1", Duration.ofSeconds(330)));
+        racers.add(new Racer("R2", "Mike", "Car2", Duration.ofSeconds(225)));
+        racers.add(new Racer("R3", "Alice", "Car3", Duration.ofSeconds(620)));
+        int result = DataProcessor.getMaxCarLength(racers);
+        Assertions.assertEquals(4, result);
+    }
+
+    @Test
+    void getMaxCarLength_singleLetterRacersCars_maxLengthOfCarNames() {
+        List<Racer> racers = new ArrayList<>();
+        racers.add(new Racer("R1", "John", "F", Duration.ofSeconds(330)));
+        racers.add(new Racer("R2", "Mike", "P", Duration.ofSeconds(225)));
+        racers.add(new Racer("R3", "Alice", "M", Duration.ofSeconds(620)));
+        int result = DataProcessor.getMaxCarLength(racers);
+        Assertions.assertEquals(1, result);
     }
 }
