@@ -13,7 +13,7 @@ class RacersLeaderboardFormatterTest {
     private RacersLeaderboardFormatter formatter = new RacersLeaderboardFormatter();
 
     @Test
-    void format_ThreeRacers_correctLine() {
+    void format_listOfThreeRacers_lineWithCorrectData() {
         List<Racer> racers = new ArrayList<>();
         racers.add(new Racer("LKN", "Liade Kased", "Nano Super fast car", Duration.ofMinutes(10)));
         racers.add(new Racer("DRR", "Daniel Ricciardo", "RED BULL RACING TAG HEUER", Duration.ofMinutes(11)));
@@ -31,11 +31,11 @@ class RacersLeaderboardFormatterTest {
     void format_noRacers_emptyLine() {
         List<Racer> racers = new ArrayList<>();
         StringBuilder expected = new StringBuilder();
-        assertEquals(expected.toString(), formatter.format(racers));
+        assertEquals(expected.toString(), formatter.format(racers, 10));
     }
 
     @Test
-    void format_singleLatterRacers_correctLine() {
+    void format_singleLatterRacers_correctVerticalLines() {
         List<Racer> racers = new ArrayList<>();
         racers.add(new Racer("L", "L", "N", Duration.ofMinutes(10)));
         racers.add(new Racer("D", "D", "R", Duration.ofMinutes(11)));
@@ -53,11 +53,11 @@ class RacersLeaderboardFormatterTest {
         expected.append("5. D|D|14:00.00" + System.lineSeparator());
         expected.append("6. F|A|15:00.00" + System.lineSeparator());
         expected.append("7. G|G|16:00.00" + System.lineSeparator());
-        assertEquals(expected.toString(), formatter.format(racers));
+        assertEquals(expected.toString(), formatter.format(racers, 15));
     }
 
     @Test
-    void format_manyRacers_correctLine() {
+    void format_manyRacers_correctDividingAndIndentation() {
         List<Racer> racers = new ArrayList<>();
         racers.add(new Racer("A", "A", "A", Duration.ofMinutes(10)));
         racers.add(new Racer("A", "A", "A", Duration.ofMinutes(10)));
@@ -122,6 +122,6 @@ class RacersLeaderboardFormatterTest {
         expected.append("28. A|A|10:00.00" + System.lineSeparator());
         expected.append("29. A|A|10:00.00" + System.lineSeparator());
         expected.append("30. A|A|10:00.00" + System.lineSeparator());
-        assertEquals(expected.toString(), formatter.format(racers));
+        assertEquals(expected.toString(), formatter.format(racers, 15));
     }
 }

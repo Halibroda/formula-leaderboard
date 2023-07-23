@@ -10,6 +10,6 @@ public class Main {
         RacerService racerService = new RacerService(reader);
         RacersLeaderboardFormatter formatter = new RacersLeaderboardFormatter();
         List<Racer> racers = racerService.getRacers("start.log", "end.log", "abbreviations.txt");
-        System.out.println(formatter.format(racers));
+        System.out.println(formatter.format(racers, 15));
     }
 }
