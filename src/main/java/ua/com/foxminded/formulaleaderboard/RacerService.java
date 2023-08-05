@@ -3,9 +3,9 @@ package ua.com.foxminded.formulaleaderboard;
 import java.io.FileNotFoundException;
 import java.time.Duration;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -23,9 +23,10 @@ public class RacerService {
     public List<Racer> getRacers(String startFileName, String endFileName, String abbreviationsFileName)
             throws FileNotFoundException {
         Map<String, Duration> abbreviationToLapDuration = calculateTime(
-                normalizeData(reader.readAsStream(startFileName)), normalizeData(reader.readAsStream(endFileName)));
-        Map<String, List<String>> abbreviationToRacerNameCar = normalizeData(
-                reader.readAsStream(abbreviationsFileName));
+                parseLapTime(reader.readAsStream(startFileName)), parseLapTime(reader.readAsStream(endFileName)));
+        Map<String, List<String>> abbreviationToRacerNameCar = reader.readAsStream(abbreviationsFileName)
+                .map(line -> Arrays.stream(line.split("_")).collect(Collectors.toList()))
+                .collect(Collectors.toMap(list -> list.get(0), list -> list.subList(1, 3)));
         return abbreviationToLapDuration.entrySet().stream().map(entry -> {
             String abbreviation = entry.getKey();
             String name = abbreviationToRacerNameCar.get(abbreviation).get(0);
@@ -35,23 +36,22 @@ public class RacerService {
         }).collect(Collectors.toList());
     }
 
-    private static Map<String, Duration> calculateTime(Map<String, List<String>> startTime,
-            Map<String, List<String>> endTime) {
+    private static Map<String, Duration> calculateTime(Map<String, LocalTime> startTime,
+            Map<String, LocalTime> endTime) {
         Map<String, Duration> time = new HashMap<>();
-        for (Entry<String, List<String>> entry : startTime.entrySet()) {
+        for (Entry<String, LocalTime> entry : startTime.entrySet()) {
             String abbreviation = entry.getKey();
-            LocalTime start = LocalTime.parse(entry.getValue().get(1));
-            LocalTime end = LocalTime.parse(endTime.get(abbreviation).get(1));
+            LocalTime start = entry.getValue();
+            LocalTime end = endTime.get(abbreviation);
             Duration lapTime = Duration.between(start, end);
             time.put(abbreviation, lapTime);
         }
         return time;
     }
 
-    private static Map<String, List<String>> normalizeData(Stream<String> stream) {
-        return stream.collect(Collectors.toMap(
-                line -> line.substring(0, 3), line -> Arrays.stream(line.substring(3).split("_"))
-                        .filter(word -> !"".equals(word)).collect(Collectors.toList()),
-                (list1, list2) -> list1, LinkedHashMap::new));
+    private static Map<String, LocalTime> parseLapTime(Stream<String> lines) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss.SSS");
+        return lines.collect(Collectors.toMap(line -> line.substring(0, 3),
+                line -> LocalTime.parse(line.substring(3).split("_")[1], formatter)));
     }
 }
