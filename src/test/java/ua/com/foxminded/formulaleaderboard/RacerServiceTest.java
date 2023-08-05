@@ -42,10 +42,12 @@ class RacerServiceTest {
         when(reader.readAsStream(startFilePath)).thenReturn(startTime);
         when(reader.readAsStream(endFilePath)).thenReturn(endTime);
         when(reader.readAsStream(abbreviationsFilePath)).thenReturn(abbreviations);
+
         List<Racer> racers = racerService.getRacers(startFilePath, endFilePath, abbreviationsFilePath);
+
         List<Racer> expectedRacers = new ArrayList<>();
-        expectedRacers.add(new Racer("SVF", "Sebastian Vettel", "FERRARI", Duration.parse("PT0S")));
         expectedRacers.add(new Racer("AVF", "Aebastian Vettel", "FARRARI", Duration.parse("PT1M")));
+        expectedRacers.add(new Racer("SVF", "Sebastian Vettel", "FERRARI", Duration.parse("PT0S")));
         expectedRacers.add(new Racer("BVF", "Bebastian Vettel", "FERRARB", Duration.parse("PT2M")));
         assertEquals(3, racers.size());
         assertEquals(true, expectedRacers.equals(racers));
