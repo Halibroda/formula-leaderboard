@@ -12,10 +12,10 @@ public class RacersLeaderboardFormatter {
     private static final String NEW_LINE = System.lineSeparator();
 
     public String format(List<Racer> racers, int qualifiedRacersIndex) {
-        List<Racer> sortedRacers = sortRacersByLapTime(racers);
         if (qualifiedRacersIndex < 1) {
             throw new IllegalArgumentException("dividingLineIndex must be greater than 0");
         }
+        List<Racer> sortedRacers = racers.stream().sorted(Comparator.comparing(Racer::getLapTime)).collect(Collectors.toList());
         StringBuilder result = new StringBuilder();
         String formatPattern = "%-" + Integer.toString(sortedRacers.size()).length() + "s. %-"
                 + getMaxPropertyLength(sortedRacers, Racer::getName) + "s|%-"
@@ -34,12 +34,7 @@ public class RacersLeaderboardFormatter {
         return result.toString();
     }
 
-    private static <Racers> int getMaxPropertyLength(List<Racers> objects, Function<Racers, String> fieldExtractor) {
-        return objects.stream().mapToInt(object -> String.valueOf(fieldExtractor.apply(object)).length()).max()
-                .orElse(0);
-    }
-
-    private static List<Racer> sortRacersByLapTime(List<Racer> racers) {
-        return racers.stream().sorted(Comparator.comparing(Racer::getLapTime)).collect(Collectors.toList());
+    private static <Racers> int getMaxPropertyLength(List<Racers> racers, Function<Racers, String> getter) {
+        return racers.stream().map(getter).mapToInt(String::length).max().orElse(0);
     }
 }

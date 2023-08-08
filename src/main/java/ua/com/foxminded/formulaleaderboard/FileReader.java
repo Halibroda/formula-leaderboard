@@ -9,7 +9,7 @@ import java.util.stream.Stream;
 public class FileReader {
 
     public Stream<String> readAsStream(String fileName) throws FileNotFoundException {
-        InputStream fileStream = this.getClass().getClassLoader().getResourceAsStream(fileName);
+        InputStream fileStream = getClass().getClassLoader().getResourceAsStream(fileName);
         if (fileStream == null) {
             throw new FileNotFoundException(fileName + " is not found");
         }
