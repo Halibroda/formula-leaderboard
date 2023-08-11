@@ -50,12 +50,12 @@ public class Racer {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o)
+    public boolean equals(Object object) {
+        if (this == object)
             return true;
-        if (o == null || getClass() != o.getClass())
+        if (object == null || getClass() != object.getClass())
             return false;
-        Racer racer = (Racer) o;
+        Racer racer = (Racer) object;
         return Objects.equals(abbreviation, racer.abbreviation) && Objects.equals(name, racer.name)
                 && Objects.equals(car, racer.car) && Objects.equals(lapTime, racer.lapTime);
     }

@@ -14,19 +14,26 @@ import org.junit.jupiter.api.Test;
 class FileReaderTest {
 
     FileReader fileReader = new FileReader();
-    
+
     @Test
-    void readUsingStream_threeLineFile_correctStream() throws IOException {
+    void readAsStream_threeLineFile_correctStream() throws IOException {
         String fileName = "testFile.txt";
+
         Stream<String> actual = fileReader.readAsStream(fileName);
-        Assertions.assertNotNull(actual);
+
         List<String> expectedLines = Arrays.asList("Line 1", "Line 2", "Line 3");
         assertThat(actual).containsExactlyElementsOf(expectedLines);
     }
 
     @Test
-    void readUsingStream_nonExistentFile_errorMassage() {
+    void readAsStream_nonExistentFile_errorMassage() {
         String fileName = "nonexistentFile.txt";
-        Assertions.assertThrows(FileNotFoundException.class, () -> fileReader.readAsStream(fileName));
+
+        FileNotFoundException exception = Assertions.assertThrows(FileNotFoundException.class,
+                () -> fileReader.readAsStream(fileName));
+
+        String expectedErrorMessage = fileName + " is not found";
+        String actualErrorMessage = exception.getMessage();
+        Assertions.assertEquals(expectedErrorMessage, actualErrorMessage);
     }
 }

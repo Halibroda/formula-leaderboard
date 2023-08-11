@@ -15,7 +15,8 @@ public class RacersLeaderboardFormatter {
         if (qualifiedRacersIndex < 1) {
             throw new IllegalArgumentException("dividingLineIndex must be greater than 0");
         }
-        List<Racer> sortedRacers = racers.stream().sorted(Comparator.comparing(Racer::getLapTime)).collect(Collectors.toList());
+        List<Racer> sortedRacers = racers.stream().sorted(Comparator.comparing(Racer::getLapTime))
+                .collect(Collectors.toList());
         StringBuilder result = new StringBuilder();
         String formatPattern = "%-" + Integer.toString(sortedRacers.size()).length() + "s. %-"
                 + getMaxPropertyLength(sortedRacers, Racer::getName) + "s|%-"
