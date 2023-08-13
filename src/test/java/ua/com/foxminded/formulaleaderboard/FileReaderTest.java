@@ -1,5 +1,6 @@
 package ua.com.foxminded.formulaleaderboard;
 
+import static org.junit.jupiter.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.FileNotFoundException;
@@ -34,6 +35,6 @@ class FileReaderTest {
 
         String expectedErrorMessage = fileName + " is not found";
         String actualErrorMessage = exception.getMessage();
-        Assertions.assertEquals(expectedErrorMessage, actualErrorMessage);
+        assertEquals(expectedErrorMessage, actualErrorMessage);
     }
 }

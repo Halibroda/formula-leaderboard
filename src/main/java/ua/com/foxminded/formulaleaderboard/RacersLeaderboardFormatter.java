@@ -35,7 +35,7 @@ public class RacersLeaderboardFormatter {
         return result.toString();
     }
 
-    private static <Racers> int getMaxPropertyLength(List<Racers> racers, Function<Racers, String> getter) {
+    private int getMaxPropertyLength(List<Racer> racers, Function<Racer, String> getter) {
         return racers.stream().map(getter).mapToInt(String::length).max().orElse(0);
     }
 }
