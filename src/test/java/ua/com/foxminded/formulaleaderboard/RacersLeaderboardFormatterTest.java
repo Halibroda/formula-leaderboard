@@ -36,11 +36,10 @@ class RacersLeaderboardFormatterTest {
     }
 
     @Test
-    void format_qualifiedRacersLineAfterFifteenthRacer_LineAfterFifteenthRacer() {
+    void format_qualifiedRacersLineAfterNinthRacer_LineAfterNinthRacer() {
         List<Racer> racers = new ArrayList<>();
         racers.add(new Racer("KRF", "Kimi Raikkonen", "FERRARI", Duration.ofMinutes(12)));
         racers.add(new Racer("LKN", "Liade Kased", "Nano Super fast car", Duration.ofMinutes(10)));
-        racers.add(new Racer("DRR", "Daniel Ricciardo", "RED BULL RACING TAG HEUER", Duration.ofMinutes(11)));
         racers.add(new Racer("DRR", "Daniel Ricciardo", "RED BULL RACING TAG HEUER", Duration.ofMinutes(11)));
         racers.add(new Racer("DRR", "Daniel Ricciardo", "RED BULL RACING TAG HEUER", Duration.ofMinutes(11)));
         racers.add(new Racer("DRR", "Daniel Ricciardo", "RED BULL RACING TAG HEUER", Duration.ofMinutes(11)));
@@ -59,11 +58,10 @@ class RacersLeaderboardFormatterTest {
         expected.append("7.  Daniel Ricciardo|RED BULL RACING TAG HEUER|11:00.00" + System.lineSeparator());
         expected.append("8.  Daniel Ricciardo|RED BULL RACING TAG HEUER|11:00.00" + System.lineSeparator());
         expected.append("9.  Daniel Ricciardo|RED BULL RACING TAG HEUER|11:00.00" + System.lineSeparator());
-        expected.append("10. Daniel Ricciardo|RED BULL RACING TAG HEUER|11:00.00" + System.lineSeparator());
         expected.append("--------------------------------------------------------" + System.lineSeparator());
-        expected.append("11. Kimi Raikkonen  |FERRARI                  |12:00.00" + System.lineSeparator());
+        expected.append("10. Kimi Raikkonen  |FERRARI                  |12:00.00" + System.lineSeparator());
 
-        assertEquals(expected.toString(), formatter.format(racers, 10));
+        assertEquals(expected.toString(), formatter.format(racers, 9));
     }
 
     @Test
