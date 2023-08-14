@@ -18,12 +18,12 @@ public class RacersLeaderboardFormatter {
         List<Racer> sortedRacers = racers.stream().sorted(Comparator.comparing(Racer::getLapTime))
                 .collect(Collectors.toList());
         StringBuilder result = new StringBuilder();
-        String formatPattern = "%-" + Integer.toString(sortedRacers.size()).length() + "s. %-"
+        String formatPattern = "%-" + (Integer.toString(sortedRacers.size()).length() + 1) + "s %-"
                 + getMaxPropertyLength(sortedRacers, Racer::getName) + "s|%-"
                 + getMaxPropertyLength(sortedRacers, Racer::getCar) + "s|%02d:%02d.%02d" + NEW_LINE;
         for (int i = 0; i < sortedRacers.size(); i++) {
             Racer racer = sortedRacers.get(i);
-            String formattedRacer = String.format(formatPattern, i + 1, racer.getName(), racer.getCar(),
+            String formattedRacer = String.format(formatPattern, Integer.toString(i + 1) + ".", racer.getName(), racer.getCar(),
                     racer.getLapTime().toMinutes() % 60, racer.getLapTime().getSeconds() % 60,
                     racer.getLapTime().toMillis() % 1000);
             if (i == qualifiedRacersIndex) {
