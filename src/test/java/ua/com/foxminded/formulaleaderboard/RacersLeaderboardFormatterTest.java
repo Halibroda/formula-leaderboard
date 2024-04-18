@@ -30,6 +30,7 @@ class RacersLeaderboardFormatterTest {
     @Test
     void format_noRacers_emptyLine() {
         List<Racer> racers = new ArrayList<>();
+        racers.add(new Racer("KRF", "Kimi Raikkonen", "FERRARI", Duration.ofMinutes(12)));
         StringBuilder expected = new StringBuilder();
 
         assertEquals(expected.toString(), formatter.format(racers, 10));
